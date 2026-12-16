@@ -1,4 +1,4 @@
-# 🧱 Blocks World — Planification, contraintes et fouille de données en Java
+#  Blocks World — Planification, contraintes et fouille de données en Java
 
 > Un même problème classique de l'intelligence artificielle, le **monde des blocs**, abordé sous trois angles : **satisfaction de contraintes (CSP)**, **planification automatique** et **extraction de connaissances**. Tous les algorithmes sont écrits à la main en Java, sans bibliothèque d'IA.
 
@@ -44,10 +44,10 @@ Simple en apparence, ce problème est un banc d'essai classique en IA : l'espace
 
 | Volet | Question posée | Ce qui est implémenté |
 |---|---|---|
-| 🧩 **Contraintes (CSP)** | Comment générer une configuration valide qui respecte des propriétés données (piles *régulières*, *croissantes*…) ? | Modélisation en variables et contraintes, puis résolution par **Backtracking**, **MAC** (arc-cohérence AC-1) et **MAC avec heuristiques** |
-| 🗺️ **Planification** | Quelle suite de déplacements mène de l'état initial à l'état but ? | Génération automatique de toutes les actions, puis recherche par **BFS**, **DFS**, **Dijkstra** et **A\*** avec deux heuristiques maison |
-| 📊 **Fouille de données** | Quelles régularités apparaissent dans des milliers de configurations aléatoires ? | Base booléenne de **10 000 états**, motifs fréquents par **Apriori**, puis **règles d'association** (fréquence ≥ 2/3, confiance ≥ 95 %) |
-| 🖥️ **Visualisation** | À quoi ressemble le plan trouvé ? | Interface **Swing** qui rejoue le plan A* pas à pas (une action toutes les 2 s) |
+|  **Contraintes (CSP)** | Comment générer une configuration valide qui respecte des propriétés données (piles *régulières*, *croissantes*…) ? | Modélisation en variables et contraintes, puis résolution par **Backtracking**, **MAC** (arc-cohérence AC-1) et **MAC avec heuristiques** |
+|  **Planification** | Quelle suite de déplacements mène de l'état initial à l'état but ? | Génération automatique de toutes les actions, puis recherche par **BFS**, **DFS**, **Dijkstra** et **A\*** avec deux heuristiques maison |
+|  **Fouille de données** | Quelles régularités apparaissent dans des milliers de configurations aléatoires ? | Base booléenne de **10 000 états**, motifs fréquents par **Apriori**, puis **règles d'association** (fréquence ≥ 2/3, confiance ≥ 95 %) |
+|  **Visualisation** | À quoi ressemble le plan trouvé ? | Interface **Swing** qui rejoue le plan A* pas à pas (une action toutes les 2 s) |
 
 ## Architecture
 
@@ -174,7 +174,7 @@ javac -encoding UTF-8 -d out -cp "TP/lib/*:fileRouge/lib/*" \
 
 | Commande | Ce qu'elle montre |
 |---|---|
-| `java -cp "out:fileRouge/lib/*" blocksworldCode.MainGui` | 🖥️ Animation Swing du plan A* |
+| `java -cp "out:fileRouge/lib/*" blocksworldCode.MainGui` |  Animation Swing du plan A* |
 | `java -cp "out:fileRouge/lib/*" blocksworldCode.MainPlanner` | Comparaison BFS / DFS / Dijkstra / A* : nœuds explorés, longueur du plan, temps |
 | `java -cp "out:fileRouge/lib/*" blocksworldCode.MainCsp1` | 3 solveurs CSP sur les contraintes *basiques + régulières* (5 blocs, 3 piles) |
 | `java -cp "out:fileRouge/lib/*" blocksworldCode.MainCsp2` | Mêmes solveurs avec les contraintes *croissantes*, puis *croissantes + régulières* |
