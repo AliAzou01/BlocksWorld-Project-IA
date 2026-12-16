@@ -4,7 +4,6 @@
         "fileRouge/lib/blocksworld.jar",
         "TP/lib/**/*.jar",
         "fileRouge/lib/bwgenerator.jar",
-        "/Users/syphaxfennouch/Desktop/mesEtudes/Ai/**/*.jar",
         "TP/src/**/*.jar"
     ],
     "java.dependency.packagePresentation": "hierarchical",

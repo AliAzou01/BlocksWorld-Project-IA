@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Blocks World — Rapport de projet</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+  :root { --accent: #1f4e79; --muted: #5b6672; --line: #d5dbe1; --soft: #f3f6f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1d232a; margin: 0; }
+  h1, h2, h3 { color: var(--accent); line-height: 1.25; }
+  h2 { font-size: 16pt; margin: 0 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 12pt; margin: 18px 0 6px; break-after: avoid; }
+  p { margin: 6px 0 8px; text-align: justify; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  section { break-before: page; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9.5pt; break-inside: avoid; }
+  th { background: var(--accent); color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .algo { border-top: 2px solid #1d232a; border-bottom: 2px solid #1d232a; margin: 12px 0; padding: 0; break-inside: avoid; }
+  .algo .title { border-bottom: 1px solid #1d232a; padding: 4px 8px; font-weight: 600; }
+  .algo pre { margin: 0; padding: 8px 12px; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; white-space: pre-wrap; }
+  .algo b { color: var(--accent); }
+  .note { background: var(--soft); border-left: 4px solid var(--accent); padding: 8px 12px; margin: 12px 0; break-inside: avoid; }
+  .kpis { display: flex; gap: 10px; margin: 14px 0; }
+  .kpi { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 10px; text-align: center; }
+  .kpi .v { font-size: 18pt; font-weight: 700; color: var(--accent); }
+  .kpi .l { font-size: 8.5pt; color: var(--muted); }
+  figure { margin: 12px 0; text-align: center; break-inside: avoid; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 6px; }
+  .shots { display: flex; gap: 10px; }
+  .shots div { flex: 1; }
+  .shots img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  .shots span { display: block; font-size: 9pt; color: var(--muted); margin-top: 3px; }
+  ul, ol { margin: 6px 0 8px; padding-left: 22px; }
+  li { margin: 2px 0; }
+
+  /* Page de titre */
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .tag { color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-size: 10pt; }
+  .cover h1 { font-size: 36pt; margin: 8px 0 4px; }
+  .cover .sub { font-size: 14pt; color: #34495e; margin-bottom: 30px; }
+  .cover .bar { width: 80px; height: 5px; background: var(--accent); margin: 10px 0 30px; }
+  .cover .meta { font-size: 11pt; color: #34495e; }
+  .cover .meta b { color: #1d232a; }
+  .cover .pillars { display: flex; gap: 10px; margin-top: 50px; }
+  .cover .pillars div { flex: 1; border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 10px; font-size: 9.5pt; }
+  .cover .pillars b { display: block; color: var(--accent); font-size: 11pt; margin-bottom: 3px; }
+
+  .toc ol { list-style: none; padding-left: 0; counter-reset: s; }
+  .toc li { counter-increment: s; padding: 6px 0; border-bottom: 1px dotted var(--line); font-size: 11pt; }
+  .toc li::before { content: counter(s) ".  "; color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE DE TITRE ===================== -->
+<div class="cover">
+  <div class="tag">Rapport de projet · Intelligence artificielle</div>
+  <h1>Blocks World</h1>
+  <div class="sub">Contraintes, planification et fouille de données<br>appliquées au monde des blocs, en Java</div>
+  <div class="bar"></div>
+  <div class="meta">
+    <b>Ali Azou</b><br>
+    Novembre 2023 · version révisée<br>
+    github.com/AliAzou01/BlocksWorld-Project-IA
+  </div>
+  <div class="pillars">
+    <div><b>Contraintes</b>Backtracking, MAC (AC-1), MAC avec heuristiques</div>
+    <div><b>Planification</b>BFS, DFS, Dijkstra, A* avec deux heuristiques</div>
+    <div><b>Fouille de données</b>Apriori et règles d'association</div>
+    <div><b>Visualisation</b>Animation Swing du plan trouvé</div>
+  </div>
+</div>
+
+<!-- ===================== SOMMAIRE ===================== -->
+<section class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li>Introduction</li>
+    <li>Présentation du problème</li>
+    <li>Architecture du projet</li>
+    <li>Modélisation du monde des blocs</li>
+    <li>Satisfaction de contraintes</li>
+    <li>Planification</li>
+    <li>Extraction de connaissances</li>
+    <li>Visualisation et résultats</li>
+    <li>Limites et perspectives</li>
+    <li>Conclusion</li>
+  </ol>
+
+  <h3 style="margin-top:30px">Le projet en chiffres (5 blocs, 3 piles)</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">13</div><div class="l">variables d'état</div></div>
+    <div class="kpi"><div class="v">210</div><div class="l">actions générées</div></div>
+    <div class="kpi"><div class="v">2 520</div><div class="l">états accessibles</div></div>
+    <div class="kpi"><div class="v">10 000</div><div class="l">transactions analysées</div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">3</div><div class="l">solveurs CSP</div></div>
+    <div class="kpi"><div class="v">4</div><div class="l">planificateurs</div></div>
+    <div class="kpi"><div class="v">2</div><div class="l">heuristiques pour A*</div></div>
+    <div class="kpi"><div class="v">≈ 3 800</div><div class="l">lignes de Java</div></div>
+  </div>
+</section>
+
+<!-- ===================== 1. INTRODUCTION ===================== -->
+<section>
+  <h2>1. Introduction</h2>
+  <p>Le <b>monde des blocs</b> (<i>Blocks World</i>) est l'un des problèmes les plus étudiés de l'intelligence artificielle. Des blocs sont empilés sur des piles, et il faut passer d'une configuration à une autre en déplaçant un bloc à la fois. Derrière cette apparente simplicité se cachent les questions centrales de l'IA symbolique : comment représenter un état, comment décrire une action, comment explorer un espace de recherche qui croît de façon combinatoire, et comment guider cette exploration.</p>
+  <p>Dans ce projet, j'aborde ce problème sous trois angles complémentaires, en m'appuyant sur des bibliothèques que j'ai écrites entièrement, sans bibliothèque d'IA externe :</p>
+  <ul>
+    <li><b>la satisfaction de contraintes</b>, pour générer des configurations qui respectent des propriétés données ;</li>
+    <li><b>la planification</b>, pour trouver une suite d'actions qui transforme un état initial en un état but ;</li>
+    <li><b>l'extraction de connaissances</b>, pour découvrir des régularités dans un grand nombre de configurations.</li>
+  </ul>
+  <p>Une interface graphique rejoue enfin le plan trouvé, étape par étape.</p>
+
+  <h2 style="margin-top:28px">2. Présentation du problème</h2>
+  <h3>2.1 Description générale</h3>
+  <p>L'environnement contient un nombre fixe de blocs et de piles. Chaque bloc repose soit sur un autre bloc, soit directement sur une pile. Le problème part d'une configuration initiale, et l'objectif est d'atteindre une configuration finale donnée en respectant les règles du jeu, voire des contraintes supplémentaires sur la forme des piles.</p>
+  <h3>2.2 Règles du jeu</h3>
+  <ul>
+    <li>Un seul bloc est déplacé à la fois.</li>
+    <li>Un bloc ne peut être déplacé que s'il n'a aucun bloc au-dessus de lui.</li>
+    <li>Un bloc est posé soit sur un autre bloc libre, soit sur une pile vide.</li>
+  </ul>
+  <h3>2.3 Taille de l'espace de recherche</h3>
+  <p>Avec <i>n</i> blocs distincts répartis sur <i>m</i> piles ordonnées, le nombre de configurations est <code>n! × C(n+m−1, m−1)</code>. Pour 5 blocs et 3 piles, cela donne <b>120 × 21 = 2 520 états</b>. Avec 8 blocs, on dépasse déjà 1,8 million d'états. Cette croissance explique l'importance du choix de l'algorithme et de l'heuristique.</p>
+</section>
+
+<!-- ===================== 3. ARCHITECTURE ===================== -->
+<section>
+  <h2>3. Architecture du projet</h2>
+  <p>J'ai organisé le code en deux couches. La première est un ensemble de <b>bibliothèques génériques</b> (dossier <code>TP/</code>), indépendantes du monde des blocs et réutilisables pour n'importe quel problème. La seconde est l'<b>application au monde des blocs</b> (dossier <code>fileRouge/</code>), qui instancie ces bibliothèques.</p>
+
+  <table>
+    <tr><th style="width:20%">Package</th><th style="width:38%">Rôle</th><th>Principales classes</th></tr>
+    <tr><td><code>modelling</code></td><td>Variables, domaines et contraintes</td><td><code>Variable</code>, <code>BooleanVariable</code>, <code>UnaryConstraint</code>, <code>DifferenceConstraint</code>, <code>Implication</code></td></tr>
+    <tr><td><code>cp</code></td><td>Résolution de problèmes de satisfaction de contraintes</td><td><code>BacktrackSolver</code>, <code>ArcConsistency</code>, <code>MACSolver</code>, <code>HeuristicMACSolver</code></td></tr>
+    <tr><td><code>planning</code></td><td>Actions, buts et recherche de plans</td><td><code>BasicAction</code>, <code>BasicGoal</code>, <code>BFSPlanner</code>, <code>DFSPlanner</code>, <code>DijkstraPlanner</code>, <code>AStarPlanner</code></td></tr>
+    <tr><td><code>datamining</code></td><td>Motifs fréquents et règles d'association</td><td><code>BooleanDatabase</code>, <code>Apriori</code>, <code>BruteForceAssociationRuleMiner</code></td></tr>
+    <tr><td><code>blocksworldCode</code></td><td>Application au monde des blocs</td><td><code>BlocksWorld</code>, contraintes, <code>BlocksWorldAction</code>, heuristiques, programmes <code>Main*</code></td></tr>
+  </table>
+
+  <p>Chaque bibliothèque est construite autour d'<b>interfaces</b> (<code>Constraint</code>, <code>Solver</code>, <code>Planner</code>, <code>Action</code>, <code>Goal</code>, <code>Heuristic</code>, <code>ItemsetMiner</code>, <code>AssociationRuleMiner</code>). On peut ainsi changer de solveur, de planificateur ou d'heuristique sans toucher au modèle du problème : c'est le patron <i>Stratégie</i>, appliqué de façon systématique.</p>
+
+  <div class="note"><b>Validation.</b> Chaque bibliothèque est accompagnée d'une batterie de tests unitaires (<code>modelling.Test</code>, <code>cp.Test</code>, <code>planning.Test</code>, <code>datamining.Test</code>), qui vérifient notamment la cohérence de nœud, la procédure <code>revise</code>, AC-1, chaque solveur, chaque planificateur, Apriori et l'extraction de règles.</div>
+</section>
+
+<!-- ===================== 4. MODÉLISATION ===================== -->
+<section>
+  <h2>4. Modélisation du monde des blocs</h2>
+  <h3>4.1 Variables</h3>
+  <p>Les blocs sont numérotés de <code>0</code> à <code>n−1</code> et les piles de <code>−1</code> à <code>−m</code>. Utiliser des entiers négatifs pour les piles permet qu'une même variable désigne indifféremment un support de type bloc ou de type pile. La classe <code>BlocksWorld</code> crée trois familles de variables :</p>
+  <table>
+    <tr><th>Variable</th><th>Domaine</th><th>Signification</th></tr>
+    <tr><td><code>on_b</code></td><td><code>{−m, …, n−1} \ {b}</code></td><td>Support du bloc <i>b</i> : un autre bloc (valeur ≥ 0) ou une pile (valeur &lt; 0)</td></tr>
+    <tr><td><code>fixed_b</code></td><td><code>{vrai, faux}</code></td><td>Le bloc <i>b</i> est recouvert, il ne peut pas être déplacé</td></tr>
+    <tr><td><code>free_p</code></td><td><code>{vrai, faux}</code></td><td>La pile <i>p</i> est vide</td></tr>
+  </table>
+  <p>Pour 5 blocs et 3 piles, un état est donc décrit par <b>13 variables</b>.</p>
+
+  <h3>4.2 Contraintes</h3>
+  <p><b>Contraintes basiques</b> (<code>BlocksWorldConstraints</code>, 50 contraintes pour 5 blocs et 3 piles) :</p>
+  <ul>
+    <li>deux blocs distincts ne peuvent pas avoir le même support : <code>on_b ≠ on_b'</code> ;</li>
+    <li>si <code>on_b = b'</code>, alors <code>fixed_b' = vrai</code> ;</li>
+    <li>si <code>on_b = p</code>, alors <code>free_p = faux</code>.</li>
+  </ul>
+  <p><b>Configuration régulière</b> (<code>GenerateRegularConstraints</code>) : dans chaque pile, l'écart entre deux blocs consécutifs est constant. Si <code>on_a = b</code>, alors <code>b</code> repose sur une pile ou sur le bloc <code>2b − a</code>.</p>
+  <p><b>Configuration croissante</b> (<code>GenerateIncreasingConstraints</code>) : chaque bloc repose sur une pile ou sur un bloc de numéro strictement inférieur.</p>
+  <p>Toutes les contraintes sont unaires ou binaires, exprimées avec <code>DifferenceConstraint</code> et <code>Implication</code>. C'est ce qui rend l'arc-cohérence directement applicable.</p>
+
+  <h3>4.3 Actions</h3>
+  <p><code>BlocksWorldAction</code> génère automatiquement toutes les actions sous forme de <code>BasicAction</code>, chacune décrite par ses <b>préconditions</b>, ses <b>effets</b> et un coût de 1. Une action est applicable si l'état contient toutes ses préconditions, et l'état successeur est obtenu en appliquant ses effets.</p>
+  <table>
+    <tr><th>Type</th><th>Déplacement</th><th>Préconditions</th><th>Effets</th><th>Nombre</th></tr>
+    <tr><td>1</td><td><i>a</i> : bloc <i>b</i> → bloc <i>c</i></td><td><code>on_a=b</code>, <code>¬fixed_a</code>, <code>¬fixed_c</code></td><td><code>on_a=c</code>, <code>¬fixed_b</code>, <code>fixed_c</code></td><td>60</td></tr>
+    <tr><td>2</td><td><i>a</i> : bloc <i>b</i> → pile <i>p</i></td><td><code>on_a=b</code>, <code>¬fixed_a</code>, <code>free_p</code></td><td><code>on_a=p</code>, <code>¬fixed_b</code>, <code>¬free_p</code></td><td>60</td></tr>
+    <tr><td>3</td><td><i>a</i> : pile <i>p</i> → bloc <i>b</i></td><td><code>on_a=p</code>, <code>¬fixed_a</code>, <code>¬fixed_b</code></td><td><code>on_a=b</code>, <code>fixed_b</code>, <code>free_p</code></td><td>60</td></tr>
+    <tr><td>4</td><td><i>a</i> : pile <i>p</i> → pile <i>p'</i></td><td><code>on_a=p</code>, <code>¬fixed_a</code>, <code>free_p'</code></td><td><code>on_a=p'</code>, <code>free_p</code>, <code>¬free_p'</code></td><td>30</td></tr>
+  </table>
+  <p>Pour 5 blocs et 3 piles, on obtient <b>210 actions</b>.</p>
+</section>
+
+<!-- ===================== 5. CSP ===================== -->
+<section>
+  <h2>5. Satisfaction de contraintes</h2>
+  <p>L'objectif est de produire automatiquement un état du monde qui satisfait un ensemble de contraintes (basiques, régulières, croissantes, ou une combinaison). L'espace brut à explorer compte 7<sup>5</sup> × 2<sup>8</sup> ≈ <b>4,3 millions</b> d'affectations pour 5 blocs et 3 piles, d'où l'intérêt du filtrage.</p>
+
+  <h3>5.1 Solveurs implémentés</h3>
+  <table>
+    <tr><th style="width:26%">Solveur</th><th>Principe</th></tr>
+    <tr><td><code>BacktrackSolver</code></td><td>Affecte les variables une à une et revient en arrière dès qu'une contrainte dont toutes les variables sont affectées est violée.</td></tr>
+    <tr><td><code>MACSolver</code></td><td><i>Maintaining Arc Consistency</i> : à chaque nœud, l'algorithme <b>AC-1</b> filtre les domaines (cohérence de nœud, puis <code>revise</code> sur chaque paire de variables jusqu'au point fixe). Une branche est abandonnée dès qu'un domaine devient vide.</td></tr>
+    <tr><td><code>HeuristicMACSolver</code></td><td>MAC guidé par une heuristique de choix de variable et une heuristique d'ordre des valeurs.</td></tr>
+  </table>
+
+  <h3>5.2 Heuristiques</h3>
+  <ul>
+    <li><code>DomainSizeVariableHeuristic</code> choisit la variable au plus grand ou au plus petit domaine courant. Le plus petit domaine correspond au principe du <i>fail-first</i>.</li>
+    <li><code>NbConstraintsVariableHeuristic</code> choisit la variable la plus (ou la moins) impliquée dans les contraintes.</li>
+    <li><code>RandomValueHeuristic</code> mélange les valeurs du domaine, ce qui produit des configurations différentes à chaque exécution.</li>
+  </ul>
+
+  <div class="algo">
+    <div class="title">Algorithme 1 : procédure <code>revise</code> (filtrage d'un arc)</div>
+<pre><b>fonction</b> revise(x, D<sub>x</sub>, y, D<sub>y</sub>) :
+    supprimé ← faux
+    <b>pour</b> chaque v<sub>x</sub> ∈ D<sub>x</sub> <b>faire</b>
+        <b>si</b> aucune v<sub>y</sub> ∈ D<sub>y</sub> ne satisfait toutes les contraintes portant sur {x, y} <b>alors</b>
+            D<sub>x</sub> ← D<sub>x</sub> \ {v<sub>x</sub>} ;  supprimé ← vrai
+    <b>retourner</b> supprimé</pre>
+  </div>
+
+  <h3>5.3 Expérimentations</h3>
+  <p>Les programmes <code>MainCsp1</code> et <code>MainCsp2</code> lancent les trois solveurs sur un monde de 5 blocs et 3 piles, avec successivement les contraintes <i>basiques + régulières</i>, <i>basiques + croissantes</i> et <i>basiques + croissantes + régulières</i>. Ils mesurent le temps de résolution de chacun. <code>MainTestContaintes</code> affiche les contraintes générées et vérifie qu'un état donné les satisfait.</p>
+</section>
+
+<!-- ===================== 6. PLANIFICATION ===================== -->
+<section>
+  <h2>6. Planification</h2>
+  <p>Un problème de planification est défini par un état initial, l'ensemble des actions et un but (<code>BasicGoal</code>, satisfait lorsque l'état contient toutes les affectations du but). Chaque planificateur renvoie une liste d'actions, reconstruite en remontant les pointeurs « père » depuis l'état but.</p>
+
+  <h3>6.1 Algorithmes de recherche</h3>
+  <table>
+    <tr><th>Planificateur</th><th>Stratégie</th><th>Optimalité</th></tr>
+    <tr><td><code>BFSPlanner</code></td><td>Parcours en largeur avec file FIFO et ensemble des états fermés</td><td>Optimal en nombre d'actions</td></tr>
+    <tr><td><code>DFSPlanner</code></td><td>Parcours en profondeur récursif avec détection des états déjà visités</td><td>Non optimal, faible empreinte mémoire</td></tr>
+    <tr><td><code>DijkstraPlanner</code></td><td>Coût uniforme : on développe toujours l'état de plus faible coût</td><td>Optimal en coût</td></tr>
+    <tr><td><code>AStarPlanner</code></td><td>On développe l'état qui minimise <code>f = g + h</code></td><td>Optimal si <i>h</i> est admissible</td></tr>
+  </table>
+  <p>Chaque planificateur peut compter les nœuds qu'il explore (<code>activateNodeCount</code>). <code>MainPlanner</code> compare ainsi les quatre algorithmes sur un même problème selon trois critères : nœuds explorés, longueur du plan et temps d'exécution.</p>
+
+  <h3>6.2 Heuristiques pour A*</h3>
+  <div class="algo">
+    <div class="title">Algorithme 2 : <code>Heuristic1</code>, nombre de variables mal affectées</div>
+<pre><b>fonction</b> estimate(état) :
+    h ← 0
+    <b>pour</b> chaque (variable, valeurFinale) ∈ étatFinal <b>faire</b>
+        <b>si</b> état[variable] ≠ valeurFinale <b>alors</b> h ← h + 1
+    <b>retourner</b> h</pre>
+  </div>
+  <div class="algo">
+    <div class="title">Algorithme 3 : <code>Heuristic2</code>, nombre de blocs mal placés</div>
+<pre><b>fonction</b> estimate(état) :
+    h ← 0
+    <b>pour</b> chaque (variable, valeurFinale) ∈ étatFinal <b>faire</b>
+        <b>si</b> variable est de la forme on_b <b>et</b> état[variable] ≠ valeurFinale <b>alors</b> h ← h + 1
+    <b>retourner</b> h</pre>
+  </div>
+
+  <h3>6.3 Analyse des deux heuristiques</h3>
+  <p>Chaque action modifie <b>exactement une</b> variable <code>on_b</code> : celle du bloc déplacé. Un bloc mal placé demande donc au moins un déplacement, et <code>Heuristic2</code> ne surestime jamais le nombre d'actions restantes. Elle est <b>admissible</b>, et même <b>cohérente</b> (sa valeur baisse d'au plus 1 à chaque action). A* avec <code>Heuristic2</code> garantit donc un plan optimal.</p>
+  <p><code>Heuristic1</code> compte aussi les variables <code>fixed_*</code> et <code>free_*</code>. Or une seule action modifie jusqu'à trois variables (par exemple <code>on_a</code>, <code>fixed_b</code> et <code>fixed_c</code>). Elle peut donc surestimer la distance réelle : elle n'est <b>pas admissible</b> en général. En contrepartie, elle est plus informée et guide la recherche plus agressivement vers le but, au prix de la garantie d'optimalité.</p>
+  <div class="note">Le choix entre les deux heuristiques illustre un compromis classique : <b>la garantie d'optimalité</b> (<code>Heuristic2</code>) contre <b>une exploration plus dirigée</b> (<code>Heuristic1</code>).</div>
+</section>
+
+<!-- ===================== 7. DATA MINING ===================== -->
+<section style="break-before: auto; margin-top: 28px">
+  <h2>7. Extraction de connaissances</h2>
+  <h3>7.1 Construction de la base</h3>
+  <p>Pour la fouille de données, je décris un état par des <b>variables booléennes</b> plutôt que par les variables à domaine fini de la planification. Pour 5 blocs et 3 piles, on obtient 48 items :</p>
+  <ul>
+    <li><code>on_b,b'</code> : le bloc <i>b</i> est posé sur le bloc <i>b'</i> (25 items) ;</li>
+    <li><code>on_table_b,p</code> : le bloc <i>b</i> est posé directement sur la pile <i>p</i> (15 items) ;</li>
+    <li><code>fixed_b</code> (5 items) et <code>free_p</code> (3 items).</li>
+  </ul>
+  <p>La classe <code>BlocksWorldExtractionInformations</code> convertit une configuration (liste de piles) en transaction, c'est-à-dire en l'ensemble des items vrais. <code>Maindatamining</code> tire <b>10 000 configurations aléatoires</b> avec le générateur <code>bwgenerator</code> et les stocke dans une <code>BooleanDatabase</code>.</p>
+
+  <h3>7.2 Motifs fréquents : Apriori</h3>
+  <p>Apriori construit les motifs niveau par niveau. Les singletons fréquents forment le niveau 1. Au niveau <i>k+1</i>, on combine deux motifs triés qui partagent leurs <i>k−1</i> premiers items, puis on élague les candidats dont un sous-ensemble n'est pas fréquent (propriété d'anti-monotonie). Seuls les candidats restants voient leur fréquence calculée sur la base.</p>
+
+  <h3>7.3 Règles d'association</h3>
+  <p><code>BruteForceAssociationRuleMiner</code> part des motifs fréquents. Pour chaque motif <i>I</i>, il essaie toutes les prémisses <i>X ⊂ I</i> et calcule la confiance de la règle <i>X → I \ X</i> :</p>
+  <p style="text-align:center"><code>confiance(X → Y) = fréquence(X ∪ Y) / fréquence(X)</code></p>
+  <p>Avec un seuil de fréquence de <b>2/3</b> et une confiance minimale de <b>95 %</b>, l'extraction fait ressortir les régularités structurelles des configurations aléatoires, par exemple les liens entre la présence d'un bloc sur une pile et l'occupation de cette pile.</p>
+</section>
+
+<!-- ===================== 8. RÉSULTATS ===================== -->
+<section>
+  <h2>8. Visualisation et résultats</h2>
+  <p><code>MainGui</code> définit un état initial et un état but, calcule un plan avec chacun des quatre planificateurs, puis rejoue le plan d'A* dans une fenêtre Swing. Chaque état intermédiaire est converti en <code>BWState</code> par la méthode <code>makeBWState</code>, et l'affichage est mis à jour toutes les deux secondes.</p>
+  <figure>
+    <div class="shots">
+      <div><img src="../images/etat-initial.jpg" alt="État initial"><span>État initial</span></div>
+      <div><img src="../images/etat-courant.jpg" alt="État intermédiaire"><span>État intermédiaire</span></div>
+      <div><img src="../images/etat-final.jpg" alt="État final"><span>État final</span></div>
+    </div>
+    <figcaption>Figure 1 : exécution d'un plan A* sur 5 blocs et 3 piles</figcaption>
+  </figure>
+  <p>Ces trois captures montrent la résolution complète d'un problème : on part de deux piles (0-4-3 et 1-2) pour aboutir à la configuration but (3-1-2 et 4-0). Chaque étape correspond à une action valide du modèle : un seul bloc déplacé à la fois, toujours un bloc libre, toujours vers un support libre.</p>
+
+  <h3>Ce que montrent les expériences</h3>
+  <ul>
+    <li><b>CSP</b> : le filtrage par arc-cohérence (MAC) élague l'espace des affectations bien plus tôt que le simple retour arrière. Les heuristiques de variable et de valeur permettent en plus d'obtenir rapidement des configurations variées.</li>
+    <li><b>Planification</b> : BFS et Dijkstra trouvent des plans de longueur minimale mais explorent beaucoup d'états. DFS trouve vite un plan, souvent très long. A* concentre l'exploration sur les états prometteurs grâce à l'heuristique.</li>
+    <li><b>Fouille de données</b> : Apriori réduit fortement le nombre de candidats évalués grâce à l'élagage par anti-monotonie, ce qui rend l'analyse de 10 000 transactions rapide.</li>
+  </ul>
+</section>
+
+<!-- ===================== 9-10. PERSPECTIVES / CONCLUSION ===================== -->
+<section>
+  <h2>9. Limites et perspectives</h2>
+  <ul>
+    <li><b>Performances de la recherche</b> : Dijkstra et A* cherchent le minimum de la frontière par un parcours linéaire. Une file de priorité (<code>PriorityQueue</code>) ferait passer chaque extraction de O(<i>n</i>) à O(log <i>n</i>).</li>
+    <li><b>Filtrage</b> : remplacer AC-1 par <b>AC-3</b>, qui ne révise que les arcs touchés par une modification, réduirait le coût de MAC.</li>
+    <li><b>Heuristiques</b> : une heuristique admissible plus informée, par exemple compter aussi les blocs bien placés mais posés au-dessus d'un bloc mal placé, réduirait le nombre de nœuds explorés par A* tout en gardant l'optimalité.</li>
+    <li><b>Paramétrage</b> : lire les états initial et final depuis un fichier ou la ligne de commande, au lieu de les écrire en dur dans les programmes.</li>
+    <li><b>Industrialisation</b> : ajouter un outil de build (Maven ou Gradle), des tests JUnit pour la partie Blocks World et un banc d'essai automatique qui compare les algorithmes selon le nombre de blocs.</li>
+  </ul>
+
+  <h2 style="margin-top:28px">10. Conclusion</h2>
+  <p>Ce projet m'a permis de traiter un même problème avec trois familles de techniques d'intelligence artificielle, et de voir comment elles se complètent. La <b>satisfaction de contraintes</b> génère des configurations valides, la <b>planification</b> calcule comment passer de l'une à l'autre, et la <b>fouille de données</b> fait émerger des régularités à partir d'un grand nombre d'exemples.</p>
+  <p>Au-delà des algorithmes eux-mêmes, j'en retiens l'importance de la <b>modélisation</b>. Le choix des variables (<code>on_b</code>, <code>fixed_b</code>, <code>free_p</code>) conditionne à la fois l'expression des contraintes, la description des actions et la qualité des heuristiques. Le soin apporté à l'<b>architecture</b> compte tout autant : grâce à des interfaces génériques, chaque algorithme est interchangeable et réutilisable au-delà du monde des blocs.</p>
+</section>
+
+</body>
+</html>
